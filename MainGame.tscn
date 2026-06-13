@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://sn40s7ix5rdv"]
+
+[ext_resource type="Texture2D" uid="uid://b8xuq5inptjxt" path="res://assets/GridBackground.png" id="1_3tbxw"]
+[ext_resource type="Script" uid="uid://bhiowhefmcpgi" path="res://MainGame.cs" id="1_8qpgq"]
+[ext_resource type="Texture2D" uid="uid://bi3b6j4avrthy" path="res://assets/GridBackgroundSub.png" id="1_e3m3f"]
+[ext_resource type="Texture2D" uid="uid://bfgpyftcosm6c" path="res://assets/GridBackgroundDots.png" id="1_ws5ob"]
+[ext_resource type="Script" uid="uid://b235rsvx4bsn7" path="res://CameraMotion.cs" id="2_8dnxm"]
+[ext_resource type="Script" uid="uid://b27mvmjvqhixv" path="res://BackgroundOffset.cs" id="2_pv6b4"]
+
+[node name="Node2D" type="Node2D" unique_id=1759976926]
+script = ExtResource("1_8qpgq")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1564931130]
+follow_viewport_enabled = true
+
+[node name="Camera2D" type="Camera2D" parent="CanvasLayer" unique_id=1241059245]
+anchor_mode = 0
+script = ExtResource("2_8dnxm")
+
+[node name="BackgroundOffset" type="Node2D" parent="CanvasLayer" unique_id=1224326734]
+script = ExtResource("2_pv6b4")
+
+[node name="Parallax2D" type="Parallax2D" parent="CanvasLayer/BackgroundOffset" unique_id=283441893]
+repeat_size = Vector2(1024, 1024)
+repeat_times = 2
+
+[node name="Dots" type="Sprite2D" parent="CanvasLayer/BackgroundOffset/Parallax2D" unique_id=1111580690]
+z_index = 2
+texture = ExtResource("1_ws5ob")
+
+[node name="Lines" type="Sprite2D" parent="CanvasLayer/BackgroundOffset/Parallax2D" unique_id=769816637]
+visible = false
+z_index = 1
+texture = ExtResource("1_e3m3f")
+
+[node name="Background" type="Sprite2D" parent="CanvasLayer/BackgroundOffset/Parallax2D" unique_id=1789571590]
+texture = ExtResource("1_3tbxw")
